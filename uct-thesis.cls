@@ -144,13 +144,17 @@
 }{
 	\end{equation*}
 }
-
 \newenvironment{reactions}{
 	\begingroup
-	\@ifpackageloaded{cleveref}{\crefalias{equation}{reaction}}{}
+	\@ifpackageloaded{cleveref}{
+		\crefalias{equation}{reaction}
+		\crefalias{subequation}{reaction}
+	}{}
 	\refstepcounter{reaction}
 	\renewcommand{\theequation}{\thereaction}
+	\begin{subequations}
 }{
+	\end{subequations}
 	\endgroup
 }
 
