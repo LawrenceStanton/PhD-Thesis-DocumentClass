@@ -132,9 +132,12 @@
 \renewcommand{\thereaction}{R\,\thechapter.\arabic{reaction}}
 \@addtoreset{reaction}{chapter}
 \newenvironment{reaction}{
+	\begingroup
+	\@ifpackageloaded{cleveref}{\crefalias{equation}{reaction}}{}
 	\refstepcounter{reaction}
 	\renewcommand{\theequation}{\thereaction}
 }{
+	\endgroup
 }
 \newenvironment{reaction*}{
 	\begin{equation*}
@@ -143,9 +146,13 @@
 }
 
 \newenvironment{reactions}{
+	\begingroup
+	\@ifpackageloaded{cleveref}{\crefalias{equation}{reaction}}{}
 	\refstepcounter{reaction}
 	\renewcommand{\theequation}{\thereaction}
-}{}
+}{
+	\endgroup
+}
 
 \clubpenalty=10000
 \widowpenalty=10000
