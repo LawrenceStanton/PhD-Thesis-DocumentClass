@@ -110,6 +110,7 @@
 }
 \g@addto@macro\appendix{
 	\pagestyle{plain}
+	\@ifpackageloaded{cleveref}{\crefalias{chapter}{appendix}}{}
 }
 \newcommand{\backmatter}{
 	\@empty
