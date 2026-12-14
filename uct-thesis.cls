@@ -98,6 +98,38 @@
 {}
 \titlespacing*{\chapter}{0pt}{0pt}{1.5\baselineskip}
 
+\newcommand{\headingformat}{%
+	\raggedright
+	\hyphenpenalty=10000
+	\exhyphenpenalty=10000
+	\lefthyphenmin=63
+	\righthyphenmin=63
+}
+
+\titleformat{\section}
+{\headingformat\Large\bfseries}
+{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\headingformat\large\bfseries}
+{\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+{\headingformat\normalsize\bfseries}
+{\thesubsubsection}{1em}{}
+
+\let\uctoriginaltableofcontents\tableofcontents
+\renewcommand{\tableofcontents}{%
+	\begingroup
+	\raggedright
+	\hyphenpenalty=10000
+	\exhyphenpenalty=10000
+	\lefthyphenmin=63
+	\righthyphenmin=63
+	\uctoriginaltableofcontents
+	\endgroup
+}
+
 
 \newcommand{\frontmatter}{
 	\pagenumbering{roman}
